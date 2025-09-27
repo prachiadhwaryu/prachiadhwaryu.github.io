@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Crochet Catalog</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body, .contact-container {
+            font-family: 'Lato', Arial, sans-serif;
+            font-size: 1.15rem;
+            color: #333;
+        }
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .sticky-header img {
+            display: block;
+            margin: 0 auto;
+        }
+        header.sticky-header br {
+            display: none;
+        }
+        .contact-container h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 2.2rem;
+            margin-top: 0;
+            margin-bottom: 0.8rem;
+            color: #031f3b;
+            letter-spacing: 1px;
+        }
+        .contact-details p, .contact-info-block p {
+            font-family: 'Lato', Arial, sans-serif;
+            font-size: 1.13rem;
+            color: #222;
+            margin-bottom: 14px;
+            line-height: 1.7;
+        }
+        .contact-info-block {
+            background: #f9f9f9;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            margin-top: -40px;
+        }
+        .contact-info-block .contact-message {
+            font-weight: 500;
+            color: #170542;
+        }
+        .contact-info-block .contact-response {
+            font-style: italic;
+            color: #1976d2;
+        }
+        .contact-info-block .contact-custom {
+            color: #444;
+        }
+        .social-links a {
+            margin-right: 1rem;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem 0;
+            background: #f1f1f1;
+            border-top: 1px solid #e1e1e1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="sticky-header" style="display: flex; flex-direction: column; align-items: center;">
+            <h6><a href="index.html"><img src="images/Devotional Crocheter.jpg" alt="Devotional Crocheter"></a></h6>
+        </header>
+        <div class="contact-container">
+            <h2>Contact Us</h2>
+            <div class="contact-details">
+                <p><strong>Email:</strong> devotional_crocheter@gmail.com</p>
+                <p><strong>Instagram:</strong> <a href="https://instagram.com/devotional_crocheter" target="_blank">@devotional_crocheter</a></p>
+                <p><strong>Location:</strong> Toronto, Canada</p>
+                <p><strong>Address:</strong> Matchless Gifts, 243 Avenue Road, Toronto, ON. (Subject to stock availability)</p>
+                <p><strong>Delivery:</strong></p><ol><li>Paid delivery available within Toronto, GTA</li>
+                <li>Free pickup available at above address or Riverdale Park(Broadview & Danforth)</li></ol>
+            </div>
+            <div class="contact-info-block">
+                <p class="contact-message">I’d love to hear from you! Whether it’s a custom order, feedback, or just to say hello — feel free to reach out. </p>
+                <p class="contact-message">If you already have one of these, do share a picture of your alter with your Balgopal wearing it! I will be thrilled to feature it on our Instagram page!</p>
+                <p class="contact-response">Replies within 24–48 hours. Thank you for your patience 💜</p>
+                <p class="contact-custom">Looking for a specific size, color, or design? I happily take custom orders — let’s create something special together!</p>
+            </div>
+            <div class="social-links">
+                <a href="https://instagram.com/devotional_crocheter" target="_blank" title="Instagram">
+                    <img src="images/instagram-logo.png" alt="Instagram" style="width:24px;height:24px;vertical-align:middle;">
+                </a>
+                <a href="mailto:devotional_crocheter@gmail.com" title="Email"><span>✉️</span></a>
+            </div>
+        </div>
+        <footer>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+            </nav>
+            <small>&copy; <span id="year"></span> Devotional Crocheter</small>
+        </footer>
+    </div>
+    <script>
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for reaching out! We will get back to you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

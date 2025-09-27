@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strawberry Keychain</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="product-page">
+        <header style="margin:0;padding:0;">
+            <h6 style="margin:0;padding:0;"><a href="index.html"><img src="images/Devotional Crocheter.jpg" alt="Devotional Crocheter" style="width:100%;max-width:480px;height:auto;display:block;margin:0 auto;border-radius:10px;margin-top:0;margin-bottom:0;"></a></h6>
+        </header>
+        <main>
+            <div class="carousel">
+                <button class="carousel-control left" onclick="prevImage()"></button>
+                <img id="carousel-image" src="images/product1.jpg" alt="Strawberry Keychain" style="cursor:zoom-in;">
+                <button class="carousel-control right" onclick="nextImage()"></button>
+                <div class="carousel-dots">
+                    <button onclick="showImage(0)" class="active"></button>
+                    <button onclick="showImage(1)"></button>
+                    <button onclick="showImage(2)"></button>
+                </div>
+            </div>
+            <div id="zoom-modal" class="zoom-modal" style="display:none;">
+                <div class="zoom-content">
+                    <button class="zoom-close" onclick="closeZoom()">&times;</button>
+                    <button class="zoom-nav left" onclick="zoomPrev()"><b>&lt;</b></button>
+                    <img id="zoom-image" src="" alt="Zoomed Product" />
+                    <button class="zoom-nav right" onclick="zoomNext()"><b>&gt;</b></button>
+                </div>
+            </div>
+            <div class="product-details upgraded-details">
+                <div class="product-header-row" style="display:flex;align-items:center;justify-content:space-between;">
+                    <h2 style="margin:0;flex:1;"></h2>
+                    <button onclick="shareProduct()" class="share-button" title="Share this product" style="margin-left:12px;">
+                        <img src="images/share.png" alt="Share" placeholder="Share">
+                    </button>
+                </div>
+                <div class="product-meta-top" style="margin:6px 0 0 0;">
+                    <span class="product-price"></span>
+                    <span class="product-size"></span>
+                </div>
+                <div class="product-meta">
+                    <p class="product-shipping"><strong>Shipping:</strong> </p>
+                    <!--<p class="product-support"><strong>Support:</strong> </p>-->
+                </div>
+                <div class="product-actions">
+                   <!-- <button class="add-to-bag">Add to Bag</button> -->
+                </div>
+            </div>
+        </main>
+        <footer>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+            </nav>
+            <small>&copy; <span id="year"></span> Devotional Crocheter</small>
+        </footer>
+    </div>
+    <script>
+        const zoomModal = document.getElementById('zoom-modal');
+        let zoomCurrentIndex = 0;
+        let zoomIndex = 0;
+        let zoomImages = [];
+
+        async function loadProduct() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('product');
+
+            if (!productId) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const response = await fetch('products.json');
+            const products = await response.json();
+            const product = products.find(p => p.id === productId);
+
+            if (!product) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            document.querySelector('.product-details h2').textContent = product.name;
+            document.querySelector('.product-price').textContent = product.price;
+            document.querySelector('.product-size').textContent = `Size: ${product.size}`;
+            //document.querySelector('.product-details p:nth-of-type(1)').innerHTML = `<strong>Shipping:</strong> ${product.shipping}`;
+            document.querySelector('.product-details p:nth-of-type(1)').innerHTML = `
+                <strong>Info:</strong>
+                <ul style="margin:8px 0 0 18px;padding:0;font-size:1.08rem;line-height:1.7;">
+                    <li>Kindly allow up to <b>14 days</b> to process your order.</li>
+                    <li>Contact for exact processing time according to the size.</li>
+                    <li>Price mentioned is for the <b>mentioned size only</b>. Actual price will be confirmed upon inquiry.</li>
+                    <li>Images are for <b>pattern reference only</b>.</li>
+                    <li>Colors can be customized according to your choice (subject to yarn availability).</li>
+                </ul>
+            `;
+            //document.querySelector('.product-details p:nth-of-type(2)').innerHTML = `<strong>Support:</strong> ${product.support}`;
+
+            // Update carousel images
+            const carouselImage = document.getElementById('carousel-image');
+            const dotsContainer = document.querySelector('.carousel-dots');
+
+            if (!product.images || product.images.length === 0) {
+                alert('No images available for this product.');
+                return;
+            }
+
+            carouselImage.src = product.images[0];
+            let currentIndex = 0;
+
+            function showImage(index) {
+                currentIndex = index;
+                carouselImage.src = product.images[currentIndex];
+                updateDots();
+            }
+
+            function updateDots() {
+                dotsContainer.innerHTML = '';
+                product.images.forEach((_, index) => {
+                    const dot = document.createElement('button');
+                    dot.onclick = () => showImage(index);
+                    if (index === currentIndex) dot.classList.add('active');
+                    dotsContainer.appendChild(dot);
+                });
+            }
+
+            document.querySelector('.carousel-control.left').onclick = () => {
+                if (product.images.length > 0) {
+                    currentIndex = (currentIndex - 1 + product.images.length) % product.images.length;
+                    showImage(currentIndex);
+                }
+            };
+
+            document.querySelector('.carousel-control.right').onclick = () => {
+                if (product.images.length > 0) {
+                    currentIndex = (currentIndex + 1) % product.images.length;
+                    showImage(currentIndex);
+                }
+            };
+
+            // Add click event to carousel image
+            carouselImage.onclick = function() {
+                openZoom(product.images, currentIndex);
+            };
+
+            updateDots();
+        }
+
+        function shareProduct() {
+            const url = window.location.href;
+            const title = document.querySelector('.product-details h2').textContent;
+            const text = `Check out this product: ${title}`;
+            if (navigator.share) {
+                navigator.share({ title, text, url })
+                    .catch(() => {});
+            } else {
+                navigator.clipboard.writeText(url);
+                alert('Product link copied to clipboard!');
+            }
+        }
+
+        function openZoom(images, currentIndex) {
+            // Show the zoom modal and set the current image
+            zoomModal.style.display = 'flex';
+            zoomCurrentIndex = currentIndex;
+            zoomIndex = currentIndex;
+            zoomImages = images;
+            updateZoomImage();
+        }
+        function closeZoom() {
+            document.getElementById('zoom-modal').style.display = 'none';
+        }
+        function zoomPrev() {
+            if (zoomImages.length > 0) {
+                zoomIndex = (zoomIndex - 1 + zoomImages.length) % zoomImages.length;
+                document.getElementById('zoom-image').src = zoomImages[zoomIndex];
+                updateZoomNav();
+            }
+        }
+        function zoomNext() {
+            if (zoomImages.length > 0) {
+                zoomIndex = (zoomIndex + 1) % zoomImages.length;
+                document.getElementById('zoom-image').src = zoomImages[zoomIndex];
+                updateZoomNav();
+            }
+        }
+        function updateZoomImage() {
+            document.getElementById('zoom-image').src = zoomImages[zoomIndex];
+            updateZoomNav();
+        }
+        function updateZoomNav() {
+            // Optionally disable nav buttons if only one image
+        }
+
+        
+
+        loadProduct();
+    </script>
+</body>
+</html>

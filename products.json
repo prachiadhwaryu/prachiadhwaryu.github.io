@@ -1,0 +1,256 @@
+[
+  {
+    "id": "product1",
+    "name": "Gopala",
+    "price": "$20",
+    "images": [
+      "images/product1.jpg",
+      "images/product2.jpg",
+      "images/product3.jpg"
+    ],
+    "size": "0"
+  },
+  {
+    "id": "product2",
+    "name": "Damodara",
+    "price": "$15",
+    "images": [
+      "images/product4.jpg"
+    ],
+    "size": "0"
+  },
+  {
+    "id": "product3",
+    "name": "Achyuta",
+    "price": "$38",
+    "images": [
+      "images/product5.jpg",
+      "images/product6.jpg"
+    ],
+    "size": "1"
+  },
+  {
+    "id": "product4",
+    "name": "Hidden",
+    "price": "$15",
+    "images": [
+      "images/product7.jpg",
+      "images/product8.jpg"
+    ],
+    "size": "0"
+  },
+  {
+    "id": "product5",
+    "name": "Madhusudana",
+    "price": "$24",
+    "images": [
+      "images/product9.jpg",
+      "images/product10.jpg",
+      "images/product10.1.jpg"
+    ],
+    "size": "0"
+  },
+  {
+    "id": "product6",
+    "name": "Shyam",
+    "price": "$22",
+    "images": [
+      "images/product11.jpg",
+      "images/product12.jpg"
+    ],
+    "size": "0"
+  },
+  {
+    "id": "product7",
+    "name": "Mukunda",
+    "price": "$40",
+    "images": [
+      "images/product13.jpg",
+      "images/product14.jpg"
+    ],
+    "size": "3"
+  },
+  {
+    "id": "product8",
+    "name": "Keshava",
+    "price": "$24",
+    "images": [
+      "images/product15.jpg",
+      "images/product16.jpg",
+      "images/product17.jpg"
+    ],
+    "size": "0"
+  },
+  {
+    "id": "product9",
+    "name": "Hari",
+    "price": "$22",
+    "images": [
+      "images/product18.jpg",
+      "images/product19.jpg"
+    ],
+    "size": "0"
+  },
+  {
+    "id": "product10",
+    "name": "Vasudeva",
+    "price": "$18",
+    "images": [
+      "images/product20.jpg",
+      "images/product21.jpg"
+    ],
+    "size": "0"
+  },
+  {
+    "id": "product11",
+    "name": "Madhava",
+    "price": "$35",
+    "images": [
+      "images/product22.jpg",
+      "images/product23.jpg",
+      "images/product24.jpg"
+    ],
+    "size": "3"
+  },
+  {
+    "id": "product12",
+    "name": "Achyuta",
+    "price": "$50",
+    "images": [
+      "images/product25.jpg",
+      "images/product26.jpg",
+      "images/product27.jpg"
+    ],
+    "size": "4"
+  },
+  {
+    "id": "product13",
+    "name": "Mukunda",
+    "price": "$40",
+    "images": [
+      "images/product28.jpg",
+      "images/product29.jpg"
+    ],
+    "size": "3"
+  },
+  {
+    "id": "product14",
+    "name": "Govinda",
+    "price": "$30",
+    "images": [
+      "images/product30.jpg",
+      "images/product31.jpg",
+      "images/product32.jpg"
+    ],
+    "size": "1"
+  },
+  {
+    "id": "product15",
+    "name": "Mukunda",
+    "price": "$40",
+    "images": [
+      "images/product33.jpg",
+      "images/product34.jpg"
+    ],
+    "size": "3"
+  },
+  { "id": "product16",
+    "name": "Achyuta",
+    "price": "$50",
+    "images": [
+      "images/product35.jpg",
+      "images/product36.jpg",
+      "images/product37.jpg"
+    ],
+    "size": "3"
+  },
+  {
+    "id": "product17",
+    "name": "Kamalnayana",
+    "price": "$40",
+    "images": [
+      "images/product38.jpg",
+      "images/product39.jpg",
+      "images/product40.jpg"
+    ],
+    "size": "0"
+  },
+  {
+    "id": "product18",
+    "name": "Manohara",
+    "price": "$25",
+    "images": [
+      "images/product41.jpg",
+      "images/product42.jpg",
+      "images/product43.jpg"
+    ],
+    "size": "0"
+  },
+  {
+    "id": "product19",
+    "name": "Murari",
+    "price": "$20",
+    "images": [
+      "images/product44.jpg",
+      "images/product45.jpg",
+      "images/product46.jpg"
+    ],
+    "size": "0"
+  },
+  {
+    "id": "product20",
+    "name": "Giridhara",
+    "price": "$28",
+    "images": [
+      "images/product47.jpg",
+      "images/product48.jpg"
+    ],
+    "size": "0"
+  },
+  {
+    "id": "product21",
+    "name": "Kamalnayana",
+    "price": "$60",
+    "images": [
+      "images/product49.jpg",
+      "images/product50.jpg",
+      "images/product51.jpg",
+      "images/product52.jpg"
+    ],
+    "size": "3"
+  },
+  {
+    "id": "product22",
+    "name": "Keshava",
+    "price": "$24",
+    "images": [
+      "images/product53.jpg",
+      "images/product54.jpg",
+      "images/product55.jpg"
+    ],
+    "size": "0"
+  },
+  {
+    "id": "product23",
+    "name": "Aniruddha",
+    "price": "$50",
+    "images": [
+      "images/product56.jpg",
+      "images/product57.jpg",
+      "images/product58.jpg"
+    ],
+    "size": "4"
+  },
+  {
+    "id": "product24",
+    "name": "Padmanabha",
+    "price": "$55",
+    "images": [
+      "images/product59.jpg",
+      "images/product60.jpg",
+      "images/product61.jpg",
+      "images/product62.jpg"
+    ],
+    "size": "0"
+  }
+]
